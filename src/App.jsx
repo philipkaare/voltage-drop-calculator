@@ -34,7 +34,10 @@ export default function App() {
   const [powerFactor, setPowerFactor] = useState('1')
   const [limitPercent, setLimitPercent] = useState('3')
 
+  const [copied, setCopied] = useState(false)
+
   const circuitCfg = CIRCUIT_TYPES.find((c) => c.id === circuit)
+  const materialLabel = MATERIALS.find((m) => m.id === material).label
   const showPf = circuitCfg.usesPowerFactor
 
   const result = useMemo(
@@ -52,8 +55,39 @@ export default function App() {
     [circuit, material, area, current, length, voltage, powerFactor, limitPercent],
   )
 
+  const summaryText = () => {
+    const lines = [
+      'VOLTAGE DROP CALCULATION',
+      '------------------------',
+      `Circuit:        ${circuitCfg.label}`,
+      `Conductor:      ${materialLabel} ${area} mm²`,
+      `Current:        ${num(current)} A`,
+      `Length:         ${num(length)} m (one-way)`,
+      `Nominal:        ${num(voltage)} V`,
+    ]
+    if (showPf) lines.push(`Power factor:   ${num(powerFactor)}`)
+    lines.push(
+      '',
+      `Voltage drop:   ${fmt(result.vdrop)} V (${fmt(result.percent)} %)`,
+      `Voltage @ load: ${fmt(result.vLoad)} V`,
+      `Power loss:     ${fmt(result.powerLoss, 1)} W`,
+      `Limit:          ${fmt(num(limitPercent), 1)} % — ${result.pass ? 'WITHIN LIMIT' : 'EXCEEDS LIMIT'}`,
+    )
+    return lines.join('\n')
+  }
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(summaryText())
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1800)
+    } catch {
+      // Clipboard API unavailable (e.g. non-secure context) — ignore silently.
+    }
+  }
+
   return (
-    <div className="page">
+    <div className={'page page--' + material}>
       <div className="grid" />
       <main className="shell">
         <header className="masthead">
@@ -64,7 +98,6 @@ export default function App() {
               <p>Cable run calculator</p>
             </div>
           </div>
-          <span className="masthead__tag">DC · 1Ø · 3Ø</span>
         </header>
 
         <section className="panel">
@@ -139,8 +172,13 @@ export default function App() {
         <section className="panel panel--out">
           <h2 className="panel__title">
             Result
-            <span className={'verdict verdict--' + (result.pass ? 'ok' : 'bad')}>
-              {result.pass ? 'WITHIN LIMIT' : 'EXCEEDS LIMIT'}
+            <span className="panel__actions">
+              <button type="button" className="copy-btn" onClick={handleCopy}>
+                {copied ? '✓ Copied' : 'Copy results'}
+              </button>
+              <span className={'verdict verdict--' + (result.pass ? 'ok' : 'bad')}>
+                {result.pass ? 'WITHIN LIMIT' : 'EXCEEDS LIMIT'}
+              </span>
             </span>
           </h2>
 

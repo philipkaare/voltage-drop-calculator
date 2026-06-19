@@ -1,19 +1,32 @@
 :root {
-  --bg: #0b0e11;
-  --bg-2: #11161c;
-  --panel: #151b22;
-  --panel-edge: #232c36;
-  --ink: #e7edf3;
-  --ink-dim: #8a98a6;
-  --ink-faint: #5a6671;
-  --copper: #e08a4b;
-  --copper-bright: #f4a55f;
+  --bg: #12161c;
+  --bg-2: #1a212a;
+  --panel: #202833;
+  --panel-edge: #34404d;
+  --field: #181f27;
+  --ink: #eef3f8;
+  --ink-dim: #a3b0bd;
+  --ink-faint: #76838f;
   --ok: #57d08a;
   --bad: #ff5d5d;
-  --grid-line: rgba(120, 150, 175, 0.06);
+  --grid-line: rgba(140, 168, 190, 0.07);
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
   --sans: 'IBM Plex Sans', system-ui, sans-serif;
   --display: 'Chakra Petch', var(--sans);
+
+  /* Accent — copper by default, swapped per conductor material. */
+  --accent: #e08a4b;
+  --accent-bright: #f4a55f;
+  --accent-rgb: 224 138 75;
+  --accent-bright-rgb: 244 165 95;
+}
+
+/* Aluminium conductor → cool steel accent. */
+.page--aluminium {
+  --accent: #9fb3c2;
+  --accent-bright: #cfdde7;
+  --accent-rgb: 159 179 194;
+  --accent-bright-rgb: 207 221 231;
 }
 
 * {
@@ -34,7 +47,7 @@ body {
   min-height: 100vh;
   padding: 48px 20px 64px;
   background:
-    radial-gradient(900px 600px at 78% -10%, rgba(224, 138, 75, 0.12), transparent 60%),
+    radial-gradient(900px 600px at 78% -10%, rgb(var(--accent-rgb) / 0.12), transparent 60%),
     radial-gradient(700px 500px at -5% 110%, rgba(87, 208, 138, 0.07), transparent 55%),
     var(--bg);
   overflow: hidden;
@@ -86,8 +99,9 @@ body {
 .masthead__bolt {
   font-size: 34px;
   line-height: 1;
-  color: var(--copper-bright);
-  text-shadow: 0 0 22px rgba(244, 165, 95, 0.55);
+  color: var(--accent-bright);
+  text-shadow: 0 0 22px rgb(var(--accent-bright-rgb) / 0.55);
+  transition: color 0.3s, text-shadow 0.3s;
 }
 
 .masthead h1 {
@@ -106,16 +120,6 @@ body {
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ink-dim);
-}
-
-.masthead__tag {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  color: var(--copper);
-  border: 1px solid var(--panel-edge);
-  padding: 6px 12px;
-  border-radius: 999px;
 }
 
 /* Panels */
@@ -190,7 +194,7 @@ body {
   font-family: var(--mono);
   font-size: 17px;
   color: var(--ink);
-  background: #0c1116;
+  background: var(--field);
   border: 1px solid var(--panel-edge);
   border-radius: 9px;
   padding: 11px 13px;
@@ -199,8 +203,8 @@ body {
 
 .field__input:focus {
   outline: none;
-  border-color: var(--copper);
-  box-shadow: 0 0 0 3px rgba(224, 138, 75, 0.16);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 0.16);
 }
 
 .field__input:disabled {
@@ -221,7 +225,7 @@ select.field__input {
 .segmented {
   display: flex;
   gap: 4px;
-  background: #0c1116;
+  background: var(--field);
   border: 1px solid var(--panel-edge);
   border-radius: 9px;
   padding: 4px;
@@ -247,9 +251,9 @@ select.field__input {
 
 .segmented__btn.is-active {
   color: #1a1206;
-  background: linear-gradient(180deg, var(--copper-bright), var(--copper));
+  background: linear-gradient(180deg, var(--accent-bright), var(--accent));
   font-weight: 600;
-  box-shadow: 0 4px 14px -6px rgba(224, 138, 75, 0.8);
+  box-shadow: 0 4px 14px -6px rgb(var(--accent-rgb) / 0.8);
 }
 
 /* Voltage presets */
@@ -263,7 +267,7 @@ select.field__input {
   font-family: var(--mono);
   font-size: 12px;
   color: var(--ink-dim);
-  background: #0c1116;
+  background: var(--field);
   border: 1px solid var(--panel-edge);
   border-radius: 6px;
   padding: 5px 9px;
@@ -277,14 +281,44 @@ select.field__input {
 }
 
 .preset.is-active {
-  color: var(--copper-bright);
-  border-color: var(--copper);
+  color: var(--accent-bright);
+  border-color: var(--accent);
 }
 
 /* Output panel */
 .panel--out {
-  border-color: #2b3640;
-  background: linear-gradient(180deg, #161d25, #0e1318);
+  border-color: #3a4754;
+  background: linear-gradient(180deg, #212a35, #161d25);
+}
+
+.panel__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.copy-btn {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  background: var(--field);
+  border: 1px solid var(--panel-edge);
+  border-radius: 999px;
+  padding: 5px 13px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.copy-btn:hover {
+  color: var(--accent-bright);
+  border-color: var(--accent);
+}
+
+.copy-btn:active {
+  transform: translateY(1px);
 }
 
 .verdict {
@@ -317,7 +351,7 @@ select.field__input {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  background: #0c1116;
+  background: var(--field);
   border: 1px solid var(--panel-edge);
   border-radius: 11px;
   padding: 16px;
@@ -355,15 +389,20 @@ select.field__input {
 }
 
 .result--hero {
-  border-color: var(--copper);
+  border-color: var(--accent);
   background:
-    radial-gradient(120% 120% at 100% 0%, rgba(224, 138, 75, 0.16), transparent 60%),
-    #0c1116;
+    radial-gradient(120% 120% at 100% 0%, rgb(var(--accent-rgb) / 0.16), transparent 60%),
+    var(--field);
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.result--hero .result__value {
+  transition: color 0.3s;
 }
 
 .result--hero .result__value {
   font-size: 38px;
-  color: var(--copper-bright);
+  color: var(--accent-bright);
 }
 
 .result--ok .result__value {
