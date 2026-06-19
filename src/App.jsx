@@ -219,7 +219,16 @@ export default function App() {
         </section>
 
         <footer className="colophon">
-          Open source · runs entirely in your browser · no data leaves this page
+          <a
+            className="colophon__link"
+            href="https://github.com/philipkaare/voltage-drop-calculator"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View source on GitHub ↗
+          </a>
+          <span className="colophon__sep">·</span>
+          runs entirely in your browser · no data leaves this page
         </footer>
       </main>
     </div>

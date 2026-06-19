@@ -431,6 +431,22 @@ select.field__input {
   margin-top: 6px;
 }
 
+.colophon__link {
+  color: var(--ink-dim);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.colophon__link:hover {
+  color: var(--accent-bright);
+  border-color: var(--accent);
+}
+
+.colophon__sep {
+  margin: 0 7px;
+}
+
 /* Responsive */
 @media (max-width: 720px) {
   .page {

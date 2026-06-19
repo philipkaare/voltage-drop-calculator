@@ -10,8 +10,9 @@ Supports **DC**, **single-phase AC** and **three-phase AC**, in **copper** or
 **aluminium**. No backend, no database, no tracking — everything runs in your
 browser, and the built site is just static files you can host anywhere.
 
-<!-- Tip: add a screenshot at docs/screenshot.png and it will render here -->
-<!-- ![Screenshot](docs/screenshot.png) -->
+### ▶ [Live demo](https://philipkaare.github.io/voltage-drop-calculator/)
+
+![Screenshot of the Voltage Drop Calculator](docs/screenshot.png)
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 ![React](https://img.shields.io/badge/React-18-61dafb)
@@ -38,7 +39,7 @@ browser, and the built site is just static files you can host anywhere.
 You'll need [Node.js](https://nodejs.org/) 18 or newer.
 
 ```bash
-git clone https://github.com/<your-username>/voltage-drop-calculator.git
+git clone https://github.com/philipkaare/voltage-drop-calculator.git
 cd voltage-drop-calculator
 npm install
 npm run dev
