@@ -40,38 +40,41 @@ export default function App() {
   const materialLabel = MATERIALS.find((m) => m.id === material).label
   const showPf = circuitCfg.usesPowerFactor
 
-  const result = useMemo(
-    () =>
-      voltageDrop({
-        circuit,
-        material,
-        area: num(area),
-        current: num(current),
-        length: num(length),
-        voltage: num(voltage),
-        powerFactor: num(powerFactor),
-        limitPercent: num(limitPercent),
-      }),
+  // Parse the string-backed form fields once; reused by the calc, the summary
+  // and the read-outs.
+  const inputs = useMemo(
+    () => ({
+      circuit,
+      material,
+      area: num(area),
+      current: num(current),
+      length: num(length),
+      voltage: num(voltage),
+      powerFactor: num(powerFactor),
+      limitPercent: num(limitPercent),
+    }),
     [circuit, material, area, current, length, voltage, powerFactor, limitPercent],
   )
+
+  const result = useMemo(() => voltageDrop(inputs), [inputs])
 
   const summaryText = () => {
     const lines = [
       'VOLTAGE DROP CALCULATION',
       '------------------------',
       `Circuit:        ${circuitCfg.label}`,
-      `Conductor:      ${materialLabel} ${area} mm²`,
-      `Current:        ${num(current)} A`,
-      `Length:         ${num(length)} m (one-way)`,
-      `Nominal:        ${num(voltage)} V`,
+      `Conductor:      ${materialLabel} ${inputs.area} mm²`,
+      `Current:        ${inputs.current} A`,
+      `Length:         ${inputs.length} m (one-way)`,
+      `Nominal:        ${inputs.voltage} V`,
     ]
-    if (showPf) lines.push(`Power factor:   ${num(powerFactor)}`)
+    if (showPf) lines.push(`Power factor:   ${inputs.powerFactor}`)
     lines.push(
       '',
       `Voltage drop:   ${fmt(result.vdrop)} V (${fmt(result.percent)} %)`,
       `Voltage @ load: ${fmt(result.vLoad)} V`,
       `Power loss:     ${fmt(result.powerLoss, 1)} W`,
-      `Limit:          ${fmt(num(limitPercent), 1)} % — ${result.pass ? 'WITHIN LIMIT' : 'EXCEEDS LIMIT'}`,
+      `Limit:          ${fmt(inputs.limitPercent, 1)} % — ${result.pass ? 'WITHIN LIMIT' : 'EXCEEDS LIMIT'}`,
     )
     return lines.join('\n')
   }
@@ -195,13 +198,13 @@ export default function App() {
               value={fmt(result.percent)}
               unit="%"
               tone={result.pass ? 'ok' : 'bad'}
-              sub={`limit ${fmt(num(limitPercent), 1)} %`}
+              sub={`limit ${fmt(inputs.limitPercent, 1)} %`}
             />
             <ResultCard
               label="Voltage at load"
               value={fmt(result.vLoad)}
               unit="V"
-              sub={`from ${fmt(num(voltage), 0)} V`}
+              sub={`from ${fmt(inputs.voltage, 0)} V`}
             />
             <ResultCard
               label="Power loss"

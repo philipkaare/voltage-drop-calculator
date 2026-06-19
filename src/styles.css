@@ -397,12 +397,9 @@ select.field__input {
 }
 
 .result--hero .result__value {
-  transition: color 0.3s;
-}
-
-.result--hero .result__value {
   font-size: 38px;
   color: var(--accent-bright);
+  transition: color 0.3s;
 }
 
 .result--ok .result__value {
