@@ -215,9 +215,10 @@ export default function App() {
           </div>
 
           <p className="footnote">
-            Based on DC conductor resistance (ρ at 20 °C). Ignores reactance,
-            temperature rise and ampacity derating — verify against the cable
-            datasheet and local code before installation.
+            AC is fully calculated (√3 and power factor applied). Uses conductor
+            resistance only (ρ at 20 °C) and ignores cable reactance, temperature
+            rise and ampacity derating — verify against the cable datasheet and
+            local code before installation.
           </p>
         </section>
 

@@ -115,10 +115,15 @@ src/
 All the physics lives in `src/calc.js` as a single pure `voltageDrop()`
 function, kept separate from React so it can be tested and reused on its own.
 
-> ⚠️ **Limitations.** This uses **DC conductor resistance only**. It does *not*
-> model conductor reactance, temperature rise, or ampacity / grouping derating.
-> Always verify against the cable datasheet and your local wiring regulations
-> before installation.
+> ⚠️ **Accuracy & limitations.** AC is fully calculated — the √3 factor and the
+> power factor `cos φ` are applied, so AC and DC give different results. What the
+> tool simplifies is the **conductor model**: the cable is represented by its
+> **resistance** only (`ρ / A`), and its inductive **reactance** is ignored.
+> That's the standard approximation and it's accurate for the cross-sections here
+> (≤ 150 mm²) on typical runs, where reactance is a minor contributor; it gets
+> less accurate for very large conductors or long runs. The tool also does not
+> model temperature rise or ampacity / grouping derating. Always verify against
+> the cable datasheet and your local wiring regulations before installation.
 
 ## Contributing
 
